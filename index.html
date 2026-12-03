@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width/ initial-scale=1.0">
+        <title>PLM</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Discover</a>
+    <a href="#">Artists</a>
+</div>
+
+<input 
+    type="text"
+    id="musicSearch"
+    placeholder="Search artists..."
+>
+
+        <h1>Welcome to PLM</h1>
+        <p>discover your favorite music.</p>
+            <p>stop scrolling press play on lana del rey </p>
+            <h2>Discover Your Music</h2>
+<div class="discover-layout">
+<div class="music-container">
+
+    <div class="music-card">
+        <img class="music-cover" src="images/lana.jpg" alt="Lana Del Rey">
+        <h3>Lana Del Rey</h3>
+        <audio controls>
+    <source src="audio/lana.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+</audio>
+        <p>Dream Pop • Alternative</p>
+    </div>
+
+    <div class="music-card">
+        <img class="music-cover" src="images/travis.jpg" alt="Travis Scott">
+        <h3>Travis scott</h3>
+        <audio controls>
+    <source src="audio/travis.mp3.flac" type="audio/flac">
+</audio>
+        <p>Hip-Hop • Rap</p>
+    </div>
+
+    <div class="music-card">
+        <img class="music-cover" src="https://i1.sndcdn.com/artworks-utVC3RAfvzSz5xxl-l17vQQ-t1080x1080.jpg" alt="Sajjad Shahi">
+        <h3>Sajad shahi</h3>
+        <audio controls>
+    <source src="audio/sajjad.m4a" type="audio/mp4">
+</audio>
+        <p>Rap • Hip-Hop</p>
+    </div>
+</div>
+    <aside class="player-panel">
+<h2>PLM PLAYER</h2>
+
+<p class="panel-subtitle">YOUR MUSIC WORLD</p>
+
+<img
+    src="images/lana.jpg"
+    id="nowPlayingCover"
+    class="now-playing-cover"
+    alt="Now Playing"
+>
+
+<p id="nowPlayingTitle">Select your favorite artist</p>
+<p id="nowPlayingStatus">Waiting for music...</p>
+
+<div class="trending">
+    <h3>TRENDING THIS WEEK</h3>
+    <p>01. Lana Del Rey</p>
+    <p>02. Travis Scott</p>
+    <p>03. Sajjad Shahi</p>
+</div>
+
+<div class="music-vibes">
+    <h3>EXPLORE VIBES</h3>
+    <p>Dream Pop</p>
+    <p>Hip-Hop</p>
+    <p>Alternative</p>
+</div>
+</aside>
+</div>
+</div>
+<script>
+    const searchInput = document.getElementById("musicSearch");
+    const musicCards = document.querySelectorAll(".music-card");
+
+    searchInput.addEventListener("input", function () {
+        const searchText = this.value.toLowerCase();
+
+        musicCards.forEach(function (card) {
+            const artistName = card.querySelector("h3").textContent.toLowerCase();
+
+            if (artistName.includes(searchText)) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    });
+    const audioPlayers = document.querySelectorAll(".music-card audio");
+
+audioPlayers.forEach(function(audio) {
+
+audio.addEventListener("play", function() {
+    audioPlayers.forEach(function(otherAudio) {
+    if (otherAudio !== audio) {
+        otherAudio.pause();
+    }
+});
+
+    const card = audio.closest(".music-card");
+
+    const artistName = card.querySelector("h3").textContent;
+    const artistCover = card.querySelector(".music-cover").src;
+
+    document.getElementById("nowPlayingTitle").textContent = artistName;
+
+    document.getElementById("nowPlayingCover").src = artistCover;
+
+    document.getElementById("nowPlayingStatus").textContent = "Now Playing ♪";
+
+});
+
+audio.addEventListener("pause", function() {
+
+    if (audio.ended) {
+        document.getElementById("nowPlayingStatus").textContent = "Track Finished";
+    } else {
+        document.getElementById("nowPlayingStatus").textContent = "Paused";
+    }
+
+});
+});
+</script>
+            </body> 
+</html>
